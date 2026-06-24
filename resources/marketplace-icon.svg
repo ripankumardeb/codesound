@@ -1,0 +1,52 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2B2040"/>
+      <stop offset="1" stop-color="#120E18"/>
+    </linearGradient>
+
+    <radialGradient id="glow" cx="128" cy="118" r="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF6B5B" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#FF6B5B" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#FF6B5B" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="bars" x1="92" y1="0" x2="172" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB23F"/>
+      <stop offset="1" stop-color="#FF6B5B"/>
+    </linearGradient>
+
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F0E6"/>
+      <stop offset="1" stop-color="#E8DAC2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background badge -->
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#bg)"/>
+
+  <!-- Ambient glow behind the headphone, echoing the warm accent -->
+  <circle cx="128" cy="118" r="108" fill="url(#glow)"/>
+
+  <!-- Headphone band -->
+  <path d="M58,140 C58,68 86,38 128,38 C170,38 198,68 198,140"
+        fill="none" stroke="url(#cream)" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Left ear cup -->
+  <rect x="38" y="120" width="36" height="58" rx="18" fill="url(#cream)"/>
+  <rect x="46" y="130" width="8" height="38" rx="4" fill="#C9B998" opacity="0.55"/>
+
+  <!-- Right ear cup -->
+  <rect x="182" y="120" width="36" height="58" rx="18" fill="url(#cream)"/>
+  <rect x="190" y="130" width="8" height="38" rx="4" fill="#C9B998" opacity="0.55"/>
+
+  <!-- Signature element: equalizer bars between the cups, the same motif
+       as the extension's live in-panel equalizer -->
+  <g fill="url(#bars)">
+    <rect x="96"  y="137" width="10" height="22" rx="5"/>
+    <rect x="112" y="119" width="10" height="58" rx="5"/>
+    <rect x="128" y="103" width="10" height="90" rx="5"/>
+    <rect x="144" y="113" width="10" height="70" rx="5"/>
+    <rect x="160" y="129" width="10" height="38" rx="5"/>
+  </g>
+</svg>

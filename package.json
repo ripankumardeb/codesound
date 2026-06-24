@@ -1,0 +1,234 @@
+{
+  "name": "codesound",
+  "displayName": "CodeSound - Adaptive Coding Ambience",
+  "description": "Mechanical keyboard clicks, lo-fi beats, and ambient sounds that adapt to your typing speed and active file type.",
+  "version": "0.1.0",
+  "publisher": "RipanKumarDeb",
+  "license": "MIT",
+  "icon": "resources/marketplace-icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ripankumardeb/codesound.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "sound",
+    "ambient",
+    "lofi",
+    "keyboard",
+    "focus",
+    "typing"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "codesoundContainer",
+          "title": "CodeSound",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codesoundContainer": [
+        {
+          "id": "codesound.panelView",
+          "name": "CodeSound",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codesound.openPanel",
+        "title": "CodeSound: Open Control Panel"
+      },
+      {
+        "command": "codesound.toggle",
+        "title": "CodeSound: Toggle Sound On/Off"
+      },
+      {
+        "command": "codesound.toggleTyping",
+        "title": "CodeSound: Toggle Typing Click Sounds"
+      },
+      {
+        "command": "codesound.toggleAmbient",
+        "title": "CodeSound: Toggle Ambient Background Sound"
+      },
+      {
+        "command": "codesound.chooseAmbient",
+        "title": "CodeSound: Choose Ambient Track Manually"
+      },
+      {
+        "command": "codesound.addCustomSound",
+        "title": "CodeSound: Add Custom Sound File..."
+      },
+      {
+        "command": "codesound.removeCustomSound",
+        "title": "CodeSound: Remove Custom Sound..."
+      },
+      {
+        "command": "codesound.openSettings",
+        "title": "CodeSound: Open Settings"
+      },
+      {
+        "command": "codesound.setVolume",
+        "title": "CodeSound: Set Master Volume"
+      }
+    ],
+    "configuration": {
+      "title": "CodeSound",
+      "properties": {
+        "codesound.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Master switch for all CodeSound audio."
+        },
+        "codesound.typingSounds.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play mechanical keyboard click sounds while typing."
+        },
+        "codesound.ambientSounds.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play looping ambient background sound based on the active file type."
+        },
+        "codesound.masterVolume": {
+          "type": "number",
+          "default": 0.6,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Master volume (0.0 to 1.0) applied to all sounds."
+        },
+        "codesound.typingVolume": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Volume for typing click sounds, before speed scaling."
+        },
+        "codesound.ambientVolume": {
+          "type": "number",
+          "default": 0.4,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Volume for ambient background loops."
+        },
+        "codesound.idleTimeoutSeconds": {
+          "type": "number",
+          "default": 120,
+          "description": "Pause ambient sound after this many seconds of inactivity. Set to 0 to disable."
+        },
+        "codesound.pauseOnFocusLoss": {
+          "type": "boolean",
+          "default": true,
+          "description": "Pause all sounds when the VS Code window loses focus."
+        },
+        "codesound.typingSpeedTiers": {
+          "type": "object",
+          "default": {
+            "slow": { "maxKps": 2, "soundId": "click_soft" },
+            "medium": { "maxKps": 5, "soundId": "click_normal" },
+            "fast": { "maxKps": 999, "soundId": "click_sharp" }
+          },
+          "description": "Maps typing speed tiers (keystrokes per second) to a sound asset id. Higher tiers play more intense click sounds."
+        },
+        "codesound.fileTypeMap": {
+          "type": "object",
+          "default": {
+            "default": "lofi_beats",
+            "json": "synthwave_intense",
+            "yaml": "synthwave_intense",
+            "toml": "synthwave_intense",
+            "dotenv": "synthwave_intense",
+            "jsonc": "synthwave_intense",
+            "markdown": "rain_calm",
+            "plaintext": "rain_calm",
+            "javascript": "lofi_beats",
+            "typescript": "lofi_beats",
+            "python": "lofi_beats",
+            "test": "coffee_shop_energetic"
+          },
+          "description": "Maps a file language id (or the special key 'test' for files matching a test-file pattern, and 'default' as fallback) to an ambient sound asset id."
+        },
+        "codesound.testFilePattern": {
+          "type": "string",
+          "default": "\\.(test|spec)\\.[jt]sx?$",
+          "description": "Regex used to detect test files (matched against the file path) so the 'test' entry in fileTypeMap can apply."
+        },
+        "codesound.customSounds": {
+          "type": "array",
+          "default": [],
+          "description": "User-added custom sounds. Each entry: { id, filePath, label }. Populated via the 'Add Custom Sound File' command, but can be edited directly.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "filePath": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "codesound.alerts.saveSound.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a short chime whenever you save a file."
+        },
+        "codesound.alerts.taskSounds.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a success or error sound when a build/test/run task finishes."
+        },
+        "codesound.alertsVolume": {
+          "type": "number",
+          "default": 0.6,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Volume for save/build/test/achievement/timer alert sounds, scaled by masterVolume."
+        },
+        "codesound.extendedKeyCoverage.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also play a click sound for pure cursor-movement keys (arrows, Home, End, Page Up/Down) that don't change text, so clicks aren't limited to keys that insert/delete characters. Keys like Enter, Tab, Backspace, and Delete already trigger clicks normally since they change text. Disable this if it conflicts with another extension's keybindings (e.g. Vim emulation)."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "codesound.toggle",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m"
+      },
+      { "command": "codesound.key.up", "key": "up", "when": "editorTextFocus && codesound.extendedKeyCoverage" },
+      { "command": "codesound.key.down", "key": "down", "when": "editorTextFocus && codesound.extendedKeyCoverage" },
+      { "command": "codesound.key.left", "key": "left", "when": "editorTextFocus && codesound.extendedKeyCoverage" },
+      { "command": "codesound.key.right", "key": "right", "when": "editorTextFocus && codesound.extendedKeyCoverage" },
+      { "command": "codesound.key.home", "key": "home", "when": "editorTextFocus && codesound.extendedKeyCoverage" },
+      { "command": "codesound.key.end", "key": "end", "when": "editorTextFocus && codesound.extendedKeyCoverage" },
+      { "command": "codesound.key.pageUp", "key": "pageup", "when": "editorTextFocus && codesound.extendedKeyCoverage" },
+      { "command": "codesound.key.pageDown", "key": "pagedown", "when": "editorTextFocus && codesound.extendedKeyCoverage" }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vscode/vsce": "^3.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
